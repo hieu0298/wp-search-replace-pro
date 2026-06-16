@@ -30,8 +30,6 @@ class SAR_Replacer {
      * Trả về mảng kết quả cho từng bảng.
      */
     public function run(): array {
-        global $wpdb;
-
         foreach ( $this->tables as $table ) {
             $table = sanitize_text_field( $table );
 
@@ -47,6 +45,7 @@ class SAR_Replacer {
 
     /**
      * Kiểm tra bảng có tồn tại trong database không.
+     * Dùng SHOW TABLES LIKE với prepare() để tránh SQL injection.
      */
     private function table_exists( string $table ): bool {
         global $wpdb;
@@ -56,6 +55,9 @@ class SAR_Replacer {
 
     /**
      * Xử lý tìm & thay thế cho một bảng cụ thể.
+     *
+     * [SECURITY] Table name được escape backtick trước khi nhúng vào SQL.
+     * Đây là lớp bảo vệ thứ hai sau khi whitelist ở class-sar-ajax.php.
      */
     private function process_table( string $table ): array {
         global $wpdb;
@@ -80,15 +82,20 @@ class SAR_Replacer {
             return $table_report;
         }
 
-        $rows_count   = $wpdb->get_var( "SELECT COUNT(*) FROM `{$table}`" );
-        $page_size    = 1000;
-        $pages        = ceil( $rows_count / $page_size );
-        $max_changes  = 5000;
+        // Escape backtick trong tên bảng (bảo vệ khỏi backtick injection)
+        $safe_table = $this->escape_table_name( $table );
+
+        $rows_count  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$safe_table}`" );
+        $page_size   = 1000;
+        $pages       = (int) ceil( $rows_count / $page_size );
+        $max_changes = 5000;
 
         for ( $page = 0; $page < $pages; $page++ ) {
             $offset = $page * $page_size;
-            $rows   = $wpdb->get_results(
-                "SELECT * FROM `{$table}` LIMIT {$page_size} OFFSET {$offset}",
+
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- tên bảng đã được whitelist và escape backtick
+            $rows = $wpdb->get_results(
+                "SELECT * FROM `{$safe_table}` LIMIT {$page_size} OFFSET {$offset}",
                 ARRAY_A
             );
 
@@ -106,7 +113,7 @@ class SAR_Replacer {
                         continue;
                     }
 
-                    $old_value = $row[ $column ];
+                    $old_value = (string) $row[ $column ];
 
                     if ( ! $this->contains_search( $old_value ) ) {
                         continue;
@@ -151,7 +158,6 @@ class SAR_Replacer {
 
     /**
      * Kiểm tra nội dung có chứa chuỗi tìm kiếm không.
-     * Hỗ trợ cả dữ liệu serialized.
      */
     private function contains_search( string $value ): bool {
         if ( $this->case_insensitive ) {
@@ -161,7 +167,7 @@ class SAR_Replacer {
     }
 
     /**
-     * Thay thế chuỗi, xử lý an toàn dữ liệu serialized.
+     * Thay thế chuỗi, xử lý an toàn dữ liệu serialized và JSON.
      */
     private function apply_replace( string $value ): string {
         if ( $this->is_serialized( $value ) ) {
@@ -188,18 +194,21 @@ class SAR_Replacer {
     /**
      * Xử lý dữ liệu serialized của PHP.
      * Unserialize → thay thế đệ quy → serialize lại.
+     *
+     * [SECURITY] Dùng allowed_classes => false để ngăn PHP Object Injection (POI).
+     * Khi allowed_classes = false, mọi object đều thành __PHP_Incomplete_Class;
+     * sau khi serialize lại tên class gốc vẫn được giữ nguyên → round-trip an toàn.
      */
     private function replace_serialized( string $value ): string {
-        $unserialized = @unserialize( $value );
+        $unserialized = unserialize( $value, [ 'allowed_classes' => false ] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize
 
         if ( $unserialized === false && $value !== serialize( false ) ) {
+            // Không thể unserialize hợp lệ, fallback về thay thế thô
             return $this->str_replace( $value );
         }
 
         $replaced = $this->replace_recursive( $unserialized );
-        $result   = serialize( $replaced );
-
-        return $result;
+        return serialize( $replaced ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
     }
 
     /**
@@ -213,8 +222,8 @@ class SAR_Replacer {
         }
 
         $replaced = $this->replace_recursive( $decoded );
+        $result   = wp_json_encode( $replaced, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
 
-        $result = wp_json_encode( $replaced, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
         return $result !== false ? $result : $this->str_replace( $value );
     }
 
@@ -230,12 +239,16 @@ class SAR_Replacer {
             foreach ( $data as $key => $value ) {
                 $data[ $key ] = $this->replace_recursive( $value );
             }
+            return $data;
         }
 
         if ( is_object( $data ) ) {
+            // Xử lý __PHP_Incomplete_Class (khi allowed_classes = false)
+            // và các object thông thường — duyệt qua tất cả properties.
             foreach ( $data as $key => $value ) {
                 $data->$key = $this->replace_recursive( $value );
             }
+            return $data;
         }
 
         return $data;
@@ -243,6 +256,7 @@ class SAR_Replacer {
 
     /**
      * Kiểm tra chuỗi có phải dữ liệu serialized không.
+     * Dùng hàm is_serialized() của WordPress.
      */
     private function is_serialized( string $value ): bool {
         return is_serialized( $value );
@@ -250,13 +264,14 @@ class SAR_Replacer {
 
     /**
      * Kiểm tra chuỗi có phải JSON không.
+     * Chỉ thử decode nếu bắt đầu bằng { hoặc [.
      */
     private function is_json( string $value ): bool {
         if ( empty( $value ) ) {
             return false;
         }
-        $first_char = $value[0];
-        if ( $first_char !== '{' && $first_char !== '[' ) {
+        $first = $value[0];
+        if ( '{' !== $first && '[' !== $first ) {
             return false;
         }
         json_decode( $value );
@@ -264,12 +279,25 @@ class SAR_Replacer {
     }
 
     /**
+     * Escape backtick trong tên bảng để tránh backtick injection trong SQL.
+     * Tên bảng đã được whitelist trước, đây là lớp bảo vệ bổ sung.
+     */
+    private function escape_table_name( string $table ): string {
+        return str_replace( '`', '``', $table );
+    }
+
+    /**
      * Lấy khóa chính của bảng.
+     *
+     * [SECURITY] Dùng escape_table_name() trước khi nhúng vào SQL.
      */
     private function get_primary_key( string $table ): string {
         global $wpdb;
 
-        $row = $wpdb->get_row( "SHOW KEYS FROM `{$table}` WHERE Key_name = 'PRIMARY'" );
+        $safe_table = $this->escape_table_name( $table );
+
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- tên bảng đã whitelist + escape
+        $row = $wpdb->get_row( "SHOW KEYS FROM `{$safe_table}` WHERE Key_name = 'PRIMARY'" );
         if ( $row ) {
             return $row->Column_name;
         }
@@ -280,13 +308,18 @@ class SAR_Replacer {
 
     /**
      * Lấy danh sách tất cả cột của bảng.
+     *
+     * [SECURITY] Dùng escape_table_name() trước khi nhúng vào SQL.
      */
     private function get_columns( string $table ): array {
         global $wpdb;
 
-        $columns = [];
-        $fields  = $wpdb->get_results( "DESCRIBE `{$table}`" );
+        $safe_table = $this->escape_table_name( $table );
 
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- tên bảng đã whitelist + escape
+        $fields = $wpdb->get_results( "DESCRIBE `{$safe_table}`" );
+
+        $columns = [];
         if ( ! empty( $fields ) ) {
             foreach ( $fields as $field ) {
                 $columns[] = $field->Field;
@@ -297,12 +330,12 @@ class SAR_Replacer {
     }
 
     /**
-     * Lấy danh sách tất cả bảng trong database.
+     * Lấy danh sách tất cả bảng trong database hiện tại.
      */
     public static function get_all_tables(): array {
         global $wpdb;
 
-        $tables = [];
+        $tables  = [];
         $results = $wpdb->get_results( 'SHOW TABLES', ARRAY_N );
 
         if ( ! empty( $results ) ) {
@@ -315,10 +348,17 @@ class SAR_Replacer {
     }
 
     /**
-     * Lấy kích thước (số hàng) của một bảng.
+     * Lấy số hàng của một bảng.
+     *
+     * [SECURITY] Chỉ gọi từ render_page() với tên bảng đến từ get_all_tables().
+     * Vẫn escape backtick để an toàn theo chiều sâu.
      */
     public static function get_table_row_count( string $table ): int {
         global $wpdb;
-        return (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$table}`" );
+
+        $safe_table = str_replace( '`', '``', $table );
+
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- tên bảng từ SHOW TABLES + escape
+        return (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$safe_table}`" );
     }
 }
