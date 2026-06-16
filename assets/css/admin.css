@@ -1,0 +1,873 @@
+/* ============================================
+   WP Search Replace Pro - Admin Styles
+   ============================================ */
+
+.sar-wrap {
+    max-width: 1400px;
+    margin: 20px auto 0;
+}
+
+.sar-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 40px;
+    color: #1d2327;
+}
+
+.sar-title .dashicons {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+    color: #2271b1;
+}
+
+/* Layout 2 cột */
+.sar-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 1200px) {
+    .sar-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Card chung */
+.sar-card {
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.sar-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f0f1;
+    background: #fafafa;
+}
+
+.sar-card-header h2 {
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.sar-card-body {
+    padding: 20px;
+}
+
+/* Form nhập liệu */
+.sar-field {
+    margin-bottom: 18px;
+}
+
+.sar-field:last-child {
+    margin-bottom: 0;
+}
+
+.sar-field label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    color: #1d2327;
+    margin-bottom: 6px;
+}
+
+.sar-input {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+    border: 1px solid #c3c4c7;
+    border-radius: 6px;
+    background: #fff;
+    color: #1d2327;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.sar-input:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.15);
+    outline: none;
+}
+
+.sar-input::placeholder {
+    color: #a7aaad;
+}
+
+/* Checkbox */
+.sar-checkbox-label {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400 !important;
+    cursor: pointer;
+}
+
+.sar-checkbox-label input[type="checkbox"] {
+    margin: 0;
+}
+
+/* Bảng database */
+.sar-table-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.sar-tables-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    max-height: 350px;
+    overflow-y: auto;
+    border: 1px solid #f0f0f1;
+    border-radius: 6px;
+}
+
+.sar-table-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-size: 13px;
+    border-bottom: 1px solid #f6f7f7;
+}
+
+.sar-table-item:last-child {
+    border-bottom: none;
+}
+
+.sar-table-item:hover {
+    background: #f0f6fc;
+}
+
+.sar-table-item input[type="checkbox"] {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.sar-table-name {
+    flex: 1;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 12px;
+    color: #1d2327;
+    word-break: break-all;
+}
+
+.sar-table-count {
+    flex-shrink: 0;
+    font-size: 11px;
+    color: #787c82;
+    background: #f0f0f1;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.sar-wp-table {
+    background: #f9fbfd;
+}
+
+/* Nút hành động */
+.sar-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.sar-btn-dry.button-hero,
+.sar-btn-live.button-hero {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 14px !important;
+    padding: 10px 24px !important;
+    height: auto !important;
+    min-height: 42px;
+    line-height: 1.4 !important;
+    border-radius: 6px !important;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+
+.sar-btn-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.sar-btn-text {
+    display: inline-block;
+    line-height: 1.4;
+    vertical-align: middle;
+}
+
+.sar-btn-dry.button-hero {
+    background: #2271b1 !important;
+    border-color: #2271b1 !important;
+    color: #fff !important;
+}
+
+.sar-btn-dry.button-hero:hover {
+    background: #135e96 !important;
+    border-color: #135e96 !important;
+}
+
+.sar-btn-live.button-hero {
+    background: #d63638 !important;
+    border-color: #d63638 !important;
+    color: #fff !important;
+}
+
+.sar-btn-live.button-hero:hover {
+    background: #b32d2e !important;
+    border-color: #b32d2e !important;
+}
+
+/* Ghi đè style mặc định của WordPress admin gây lệch icon */
+.sar-actions .button-hero .dashicons,
+.sar-actions .button-hero .sar-btn-icon {
+    margin-top: 0 !important;
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    float: none !important;
+}
+.sar-btn-dry .dashicons,
+.sar-btn-live .dashicons,
+.sar-btn-icon,
+.sar-results-actions .dashicons {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    top: 0;
+    vertical-align: middle;
+    text-decoration: none;
+}
+
+.sar-btn-dry .dashicons::before,
+.sar-btn-live .dashicons::before,
+.sar-btn-icon::before,
+.sar-results-actions .dashicons::before {
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+#sar-export-excel .sar-btn-inner,
+#sar-export-all-excel .sar-btn-inner {
+    gap: 6px;
+}
+
+#sar-export-excel .sar-btn-icon,
+#sar-export-all-excel .sar-btn-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+}
+
+#sar-export-excel .sar-btn-icon::before,
+#sar-export-all-excel .sar-btn-icon::before {
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    font-size: 18px;
+}
+
+.sar-btn-dry:disabled,
+.sar-btn-live:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Cảnh báo sao lưu */
+.sar-warning-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #fcf0f1;
+    border: 1px solid #facfd2;
+    border-radius: 6px;
+    color: #8a2424;
+    font-size: 13px;
+}
+
+.sar-warning-box .dashicons {
+    color: #d63638;
+    flex-shrink: 0;
+}
+
+/* Thanh tiến trình */
+.sar-progress-bar {
+    height: 6px;
+    background: #f0f0f1;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.sar-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2271b1, #72aee6);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+    width: 0;
+}
+
+.sar-progress-text {
+    text-align: center;
+    color: #787c82;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Badge */
+.sar-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sar-badge-dry {
+    background: #dff0d8;
+    color: #3c763d;
+}
+
+.sar-badge-live {
+    background: #fcf0f1;
+    color: #d63638;
+}
+
+.sar-badge-error {
+    background: #fcf0f1;
+    color: #d63638;
+}
+
+/* Tổng kết */
+.sar-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.sar-summary-item {
+    text-align: center;
+    padding: 16px 12px;
+    background: #f6f7f7;
+    border-radius: 8px;
+}
+
+.sar-summary-number {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    color: #2271b1;
+    line-height: 1.2;
+}
+
+.sar-summary-label {
+    display: block;
+    font-size: 12px;
+    color: #787c82;
+    margin-top: 4px;
+}
+
+/* Thông tin tìm kiếm */
+.sar-search-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    flex-wrap: wrap;
+}
+
+.sar-search-term,
+.sar-replace-term {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 12px;
+    word-break: break-all;
+}
+
+.sar-arrow {
+    color: #787c82;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* Kết quả từng bảng */
+.sar-table-results {
+    margin-bottom: 16px;
+}
+
+.sar-table-result {
+    border: 1px solid #f0f0f1;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    overflow: hidden;
+}
+
+.sar-table-result.sar-has-changes {
+    border-color: #c3e6cb;
+}
+
+.sar-table-result.sar-table-error {
+    border-color: #facfd2;
+}
+
+.sar-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #fafafa;
+    font-size: 13px;
+    cursor: default;
+}
+
+.sar-has-changes .sar-table-header {
+    cursor: pointer;
+    background: #f0faf0;
+}
+
+.sar-has-changes .sar-table-header:hover {
+    background: #e6f5e6;
+}
+
+.sar-table-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.sar-toggle-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s;
+}
+
+.sar-table-stats {
+    font-size: 12px;
+    color: #787c82;
+}
+
+.sar-has-changes .sar-table-stats {
+    color: #3c763d;
+    font-weight: 600;
+}
+
+.sar-status-error {
+    color: #d63638;
+    font-weight: 600;
+}
+
+.sar-error-text {
+    padding: 8px 14px;
+    color: #8a2424;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Xem trước thay đổi */
+.sar-previews {
+    border-top: 1px solid #f0f0f1;
+}
+
+.sar-preview-item {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f6f7f7;
+}
+
+.sar-preview-item:last-child {
+    border-bottom: none;
+}
+
+.sar-preview-meta {
+    font-size: 11px;
+    color: #787c82;
+    margin-bottom: 6px;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+.sar-preview-diff {
+    display: grid;
+    gap: 4px;
+}
+
+.sar-diff-old,
+.sar-diff-new {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    word-break: break-all;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    line-height: 1.6;
+    overflow-x: auto;
+}
+
+.sar-diff-old {
+    background: #ffeef0;
+    border: 1px solid #facfd2;
+}
+
+.sar-diff-new {
+    background: #e6ffed;
+    border: 1px solid #c3e6cb;
+}
+
+.sar-diff-label {
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-right: 6px;
+}
+
+mark.sar-highlight-old {
+    background: #fdb8c0;
+    padding: 1px 3px;
+    border-radius: 3px;
+    color: #8a2424;
+}
+
+mark.sar-highlight-new {
+    background: #acf2bd;
+    padding: 1px 3px;
+    border-radius: 3px;
+    color: #22543d;
+}
+
+.sar-more-text {
+    padding: 8px 14px;
+    font-size: 12px;
+    color: #787c82;
+    text-align: center;
+    margin: 0;
+    background: #fafafa;
+}
+
+.sar-load-more-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 14px;
+    background: #fafafa;
+    border-top: 1px solid #f0f0f1;
+}
+
+.sar-load-more-wrap .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+}
+
+.sar-load-more-btn {
+    min-width: 140px;
+}
+
+.sar-view-all-btn {
+    min-width: 120px;
+}
+
+/* Modal xem toàn bộ kết quả */
+.sar-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.sar-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.sar-modal-dialog {
+    position: relative;
+    width: min(960px, 100%);
+    max-height: 90vh;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sar-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f0f1;
+    background: #fafafa;
+}
+
+.sar-modal-header h2 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.sar-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    color: #787c82;
+    padding: 0 4px;
+}
+
+.sar-modal-close:hover {
+    color: #d63638;
+}
+
+.sar-modal-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid #f0f0f1;
+    background: #fff;
+}
+
+.sar-modal-count {
+    font-size: 13px;
+    color: #50575e;
+}
+
+.sar-modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+}
+
+.sar-modal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.sar-modal-table th,
+.sar-modal-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f0f1;
+    text-align: left;
+    vertical-align: top;
+}
+
+.sar-modal-table th {
+    position: sticky;
+    top: 0;
+    background: #f6f7f7;
+    font-weight: 600;
+    z-index: 1;
+}
+
+.sar-modal-table .sar-col-old {
+    width: 50%;
+    background: #fffafa;
+}
+
+.sar-modal-table .sar-col-new {
+    width: 50%;
+    background: #fafffa;
+}
+
+.sar-modal-table .sar-cell-meta {
+    display: block;
+    font-size: 11px;
+    color: #787c82;
+    margin-bottom: 4px;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+.sar-modal-table .sar-cell-value {
+    word-break: break-all;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.sar-modal-footer {
+    padding: 12px 20px;
+    border-top: 1px solid #f0f0f1;
+    text-align: right;
+    background: #fafafa;
+}
+
+.sar-results-actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.sar-results-actions .button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px;
+    height: auto !important;
+    line-height: 1.4 !important;
+    padding: 6px 14px !important;
+}
+
+body.sar-modal-open {
+    overflow: hidden;
+}
+
+.sar-truncate-notice {
+    margin-bottom: 16px;
+    font-size: 12px;
+}
+
+.sar-truncate-notice .dashicons {
+    flex-shrink: 0;
+}
+
+/* Thông báo */
+.sar-success-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px;
+    background: #dff0d8;
+    border: 1px solid #c3e6cb;
+    border-radius: 6px;
+    color: #3c763d;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.sar-success-message .dashicons {
+    color: #28a745;
+}
+
+.sar-info-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px;
+    background: #d1ecf1;
+    border: 1px solid #bee5eb;
+    border-radius: 6px;
+    color: #0c5460;
+    font-size: 13px;
+}
+
+.sar-error-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px;
+    background: #fcf0f1;
+    border: 1px solid #facfd2;
+    border-radius: 6px;
+    color: #8a2424;
+    font-size: 13px;
+}
+
+/* Hướng dẫn */
+.sar-info-card {
+    border-color: #c3e6cb;
+}
+
+.sar-info-card .sar-card-header {
+    background: #f0faf0;
+}
+
+.sar-help-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sar-help-list li {
+    padding: 6px 0;
+    font-size: 13px;
+    color: #50575e;
+    line-height: 1.5;
+    border-bottom: 1px solid #f6f7f7;
+}
+
+.sar-help-list li:last-child {
+    border-bottom: none;
+}
+
+.sar-help-list code {
+    background: #f0f0f1;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+/* Scrollbar tùy chỉnh */
+.sar-tables-grid::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sar-tables-grid::-webkit-scrollbar-track {
+    background: #f6f7f7;
+    border-radius: 3px;
+}
+
+.sar-tables-grid::-webkit-scrollbar-thumb {
+    background: #c3c4c7;
+    border-radius: 3px;
+}
+
+.sar-tables-grid::-webkit-scrollbar-thumb:hover {
+    background: #a7aaad;
+}
